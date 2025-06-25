@@ -36,7 +36,55 @@ def calculate_complexity(encoder_q_w_m, cognitive_source_p_m):
     return complexity
 
 
-def calculate_accuracy(encoder_q_w_m, cognitive_source_p_m, meaning_space, sigma):
+def calculate_accuracy(encoder_q_w_m: np.ndarray,
+                       cognitive_source_p_m: np.ndarray,
+                       meaning_space: np.ndarray,
+                       sigma: float) -> float:
+    """
+    Compute I(W;U) – the mutual information (in *bits*) between words (W)
+    and percepts (U) for isotropic Gaussian meanings with variance σ² I.
+
+    Parameters
+    ----------
+    encoder_q_w_m : (M, K) ndarray
+        Conditional distribution q(w|m) – the language encoder.
+    cognitive_source_p_m : (M,) ndarray
+        Prior over meanings p(m).
+    meaning_space : (M, D) ndarray
+        CIElab coordinates of each meaning.
+    sigma : float
+        Standard deviation (σ) of each Gaussian meaning.
+
+    Returns
+    -------
+    float
+        I(W;U) in bits.  Larger values ⇒ more informative lexicon.
+    """
+    eps = 1e-12  # to avoid div-by-zero
+
+    # p(m,w) = p(m) q(w|m)
+    p_m_w = cognitive_source_p_m[:, None] * encoder_q_w_m
+
+    # q(w) = Σ_m p(m,w)
+    q_w = p_m_w.sum(axis=0)
+
+    # p(m|w) = p(m,w) / q(w)
+    p_m_given_w = p_m_w / (q_w + eps)
+
+    # m̂_w  = Σ_m p(m|w) m   (reconstructed colour for each word)
+    m_hat_w = p_m_given_w.T @ meaning_space                      # shape (K, D)
+
+    # Squared Euclidean distance ‖m – m̂_w‖²  for every (m,w)
+    dist_sq = ((meaning_space[:, None, :] - m_hat_w[None, :, :]) ** 2).sum(axis=2)
+
+    # E[‖m – m̂_w‖²] = Σ_{m,w} p(m,w) ‖m – m̂_w‖²
+    expected_distortion = (p_m_w * dist_sq).sum()
+
+    # I(W;U) = E[‖m – m̂_w‖²]  /  (2 σ² ln 2)    Zaslavsky et al.
+    I_WU_bits = expected_distortion / (2 * sigma**2 * np.log(2))
+
+    return I_WU_bits
+def calculate_accuracy_old(encoder_q_w_m, cognitive_source_p_m, meaning_space, sigma):
     """
     Calculates the accuracy of a lexicon, I(W;U).
     This is equivalent to maximizing accuracy by minimizing the expected distortion.
