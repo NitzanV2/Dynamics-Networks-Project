@@ -15,16 +15,10 @@ import utils
 import random
 import encoder_strategies
 from encoder_strategies import AVAILABLE_STRATEGIES
+import simulation_initializations
+from language import Language
 
-class Language:
-    """
-    Represents a language with its encoder, lexicon size, and generation strategy.
-    """
-    def __init__(self, num_meanings, lexicon_size, strategy=0, strategy_params=None):
-        self.lexicon_size = lexicon_size
-        self.strategy = strategy
-        self.strategy_params = strategy_params or {}
-        self.encoder = encoder_strategies.get_encoder_by_strategy(strategy, num_meanings, lexicon_size, **self.strategy_params)
+INIT_FUNCTION_NUMBER = config.INIT_FUNCTION_NUMBER
 
 class LanguageEvolutionSimulation:
     """
@@ -61,40 +55,19 @@ class LanguageEvolutionSimulation:
 
     def _initialize_population(self, num_languages, num_meanings, min_lexicon_size, max_lexicon_size):
         """
-        Creates the initial population of languages with random encoders and random lexicon sizes.
-        Each language is an instance of the Language class.
+        Creates the initial population of languages using the selected initialization function.
         """
-        population = []
-        for _ in range(num_languages):
-            lexicon_size = random.randint(min_lexicon_size, max_lexicon_size)
-            strategy = random.choice(AVAILABLE_STRATEGIES)
-            strategy_params = {}
-            if strategy == 1:
-                # For clustered_encoder, pass meaning_space and a random sharpness within the configured range
-                strategy_params['meaning_space'] = self.env.meaning_space
-                strategy_params['sharpness'] = random.uniform(*config.CLUSTERED_SHARPNESS_RANGE)
-            population.append(Language(num_meanings, lexicon_size, strategy, strategy_params))
-        return population
-
-    def _initialize_population_increasing_lexicon(self, num_languages, num_meanings, min_lexicon_size, max_lexicon_size):
-        """
-        Creates a population where the first language has min_lexicon_size, the last has max_lexicon_size,
-        and all intermediate languages are spaced evenly in lexicon size.
-        """
-        population = []
-        if num_languages == 1:
-            lexicon_sizes = [min_lexicon_size]
+        env = self.env
+        init_func = simulation_initializations.get_initialization_function_by_number(INIT_FUNCTION_NUMBER)
+        if INIT_FUNCTION_NUMBER == 1:
+            sharpness = getattr(config, 'VARYING_KMEANS_SHARPNESS', 100.0)
+            return init_func(num_languages, num_meanings, min_lexicon_size, max_lexicon_size, env, sharpness=sharpness)
+        elif INIT_FUNCTION_NUMBER == 2:
+            sharpness_min = getattr(config, 'VARYING_SHARPNESS_MIN', 10.0)
+            sharpness_max = getattr(config, 'VARYING_SHARPNESS_MAX', 200.0)
+            return init_func(num_languages, num_meanings, min_lexicon_size, max_lexicon_size, env, sharpness_min=sharpness_min, sharpness_max=sharpness_max)
         else:
-            lexicon_sizes = [
-                int(round(min_lexicon_size + i * (max_lexicon_size - min_lexicon_size) / (num_languages - 1)))
-                for i in range(num_languages)
-            ]
-        for lexicon_size in lexicon_sizes:
-            encoder = np.random.rand(num_meanings, lexicon_size)
-            row_sums = encoder.sum(axis=1)
-            encoder = encoder / row_sums[:, np.newaxis]
-            population.append(Language(num_meanings, lexicon_size))
-        return population
+            return init_func(num_languages, num_meanings, min_lexicon_size, max_lexicon_size, env)
 
     def run(self):
         """

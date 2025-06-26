@@ -86,7 +86,8 @@ def calculate_fitness(encoder, cognitive_source, meaning_space, sigma, beta):
     fitness = beta * Accuracy - Complexity
 
     Args:
-        encoder (np.ndarray or Language): The language encoder q(w|m), shape (num_meanings, lexicon_size). Can be a Language object or a raw encoder matrix.
+        encoder (np.ndarray or Language): The language encoder q(w|m), shape (num_meanings, lexicon_size).
+        Can be a Language object or a raw encoder matrix.
         cognitive_source (np.ndarray): The cognitive source p(m).
         meaning_space (np.ndarray): The coordinates of meanings.
         sigma (float): The std deviation of Gaussian meanings.

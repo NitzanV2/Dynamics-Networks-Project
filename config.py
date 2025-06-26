@@ -39,3 +39,13 @@ SHIFT_VALUE = 30
 
 # Sharpness range for clustered encoder strategy (min, max)
 CLUSTERED_SHARPNESS_RANGE = (10, 200)
+
+# Simulation initialization function number (see simulation_initializations.py)
+# 0: all_random_parameters
+# 1: varying_lexicon_kmeans
+# 2: varying_sharpness_kmeans_same_lexicon
+INIT_FUNCTION_NUMBER = 2
+# Sharpness for varying_lexicon_kmeans initialization
+VARYING_KMEANS_SHARPNESS = 100.0
+VARYING_SHARPNESS_MIN = 10.0
+VARYING_SHARPNESS_MAX = 200.0
