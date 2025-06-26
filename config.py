@@ -30,4 +30,9 @@ NUM_GENERATIONS = 1000
 POPULATION_SIZE = 10
 
 # The maximum number of words allowed in a language's lexicon.
-MAX_LEXICON_SIZE = 10
+MAX_LEXICON_SIZE = 100
+# The minimum number of words allowed in a language's lexicon.
+MIN_LEXICON_SIZE = 10
+
+# Fitness shift value to ensure all fitness values are positive and to control selection pressure
+SHIFT_VALUE = 10
