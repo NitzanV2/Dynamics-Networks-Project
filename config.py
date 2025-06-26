@@ -20,7 +20,7 @@ SIGMA = 8.0  # Corresponds to sigma^2 = 64
 # --- IB Fitness Parameters ---
 # The beta parameter controls the trade-off between accuracy and complexity.
 # A key parameter for experimentation.
-BETA = 1.03
+BETA = 1.09
 
 # --- Simulation Parameters ---
 # The number of generations to run the simulation for.
@@ -35,4 +35,7 @@ MAX_LEXICON_SIZE = 100
 MIN_LEXICON_SIZE = 10
 
 # Fitness shift value to ensure all fitness values are positive and to control selection pressure
-SHIFT_VALUE = 10
+SHIFT_VALUE = 30
+
+# Sharpness range for clustered encoder strategy (min, max)
+CLUSTERED_SHARPNESS_RANGE = (10, 200)

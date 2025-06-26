@@ -13,14 +13,18 @@ import config
 from environment import Environment
 import utils
 import random
+import encoder_strategies
+from encoder_strategies import AVAILABLE_STRATEGIES
 
 class Language:
     """
-    Represents a language with its encoder and lexicon size.
+    Represents a language with its encoder, lexicon size, and generation strategy.
     """
-    def __init__(self, encoder, lexicon_size):
-        self.encoder = encoder  # shape: (num_meanings, lexicon_size)
+    def __init__(self, num_meanings, lexicon_size, strategy=0, strategy_params=None):
         self.lexicon_size = lexicon_size
+        self.strategy = strategy
+        self.strategy_params = strategy_params or {}
+        self.encoder = encoder_strategies.get_encoder_by_strategy(strategy, num_meanings, lexicon_size, **self.strategy_params)
 
 class LanguageEvolutionSimulation:
     """
@@ -44,7 +48,7 @@ class LanguageEvolutionSimulation:
         #     min_lexicon_size=config.MIN_LEXICON_SIZE,
         #     max_lexicon_size=config.MAX_LEXICON_SIZE
         # )
-        self.population = self._initialize_population_increasing_lexicon(
+        self.population = self._initialize_population(
             num_languages=config.POPULATION_SIZE,
             num_meanings=self.env.num_meanings,
             min_lexicon_size=config.MIN_LEXICON_SIZE,
@@ -63,10 +67,13 @@ class LanguageEvolutionSimulation:
         population = []
         for _ in range(num_languages):
             lexicon_size = random.randint(min_lexicon_size, max_lexicon_size)
-            encoder = np.random.rand(num_meanings, lexicon_size)
-            row_sums = encoder.sum(axis=1)
-            encoder = encoder / row_sums[:, np.newaxis]
-            population.append(Language(encoder, lexicon_size))
+            strategy = random.choice(AVAILABLE_STRATEGIES)
+            strategy_params = {}
+            if strategy == 1:
+                # For clustered_encoder, pass meaning_space and a random sharpness within the configured range
+                strategy_params['meaning_space'] = self.env.meaning_space
+                strategy_params['sharpness'] = random.uniform(*config.CLUSTERED_SHARPNESS_RANGE)
+            population.append(Language(num_meanings, lexicon_size, strategy, strategy_params))
         return population
 
     def _initialize_population_increasing_lexicon(self, num_languages, num_meanings, min_lexicon_size, max_lexicon_size):
@@ -86,7 +93,7 @@ class LanguageEvolutionSimulation:
             encoder = np.random.rand(num_meanings, lexicon_size)
             row_sums = encoder.sum(axis=1)
             encoder = encoder / row_sums[:, np.newaxis]
-            population.append(Language(encoder, lexicon_size))
+            population.append(Language(num_meanings, lexicon_size))
         return population
 
     def run(self):
@@ -94,7 +101,7 @@ class LanguageEvolutionSimulation:
         Executes the main evolutionary loop for a specified number of generations.
         """
         print("\n--- Starting Evolution ---")
-        # Report initial fitness values for all languages
+        # Report initial fitness values for all languages, including strategies and parameters
         initial_fitness_scores = [
             utils.calculate_fitness(
                 encoder=lang.encoder,
@@ -106,35 +113,30 @@ class LanguageEvolutionSimulation:
         ]
         print("Initial fitness values for all languages:")
         for i, (lang, fitness) in enumerate(zip(self.population, initial_fitness_scores)):
-            print(f"  Language {i:2d}: Fitness = {fitness:.4f}, Lexicon Size = {lang.lexicon_size}")
+            print(self._get_language_report(lang, i, fitness=fitness))
 
         for generation in range(config.NUM_GENERATIONS):
             self._step(generation)
 
         print("\n--- Simulation Finished ---")
         self._report_final_results()
-        # --- Comparison of dominant and lowest proportion languages ---
-        # dominant_lang_idx = np.argmax(self.proportions)
-        # lowest_lang_idx = np.argmin(self.proportions)
-        # dominant_lang = self.population[dominant_lang_idx]
-        # lowest_lang = self.population[lowest_lang_idx]
-        # dominant_fitness = utils.calculate_fitness(
-        #     encoder=dominant_lang.encoder,
-        #     cognitive_source=self.env.cognitive_source,
-        #     meaning_space=self.env.meaning_space,
-        #     sigma=self.env.sigma,
-        #     beta=config.BETA
-        # )
-        # lowest_fitness = utils.calculate_fitness(
-        #     encoder=lowest_lang.encoder,
-        #     cognitive_source=self.env.cognitive_source,
-        #     meaning_space=self.env.meaning_space,
-        #     sigma=self.env.sigma,
-        #     beta=config.BETA
-        # )
-        # print("\n--- Dominant vs. Lowest Proportion Language Comparison ---")
-        # print(f"Dominant Language #{dominant_lang_idx}: Proportion = {self.proportions[dominant_lang_idx]:.4%}, Fitness = {dominant_fitness:.4f}, Lexicon Size = {dominant_lang.lexicon_size}")
-        # print(f"Lowest Proportion Language #{lowest_lang_idx}: Proportion = {self.proportions[lowest_lang_idx]:.4%}, Fitness = {lowest_fitness:.4f}, Lexicon Size = {lowest_lang.lexicon_size}")
+
+    def _get_language_report(self, lang, idx, fitness=None, accuracy=None, complexity=None, proportion=None):
+        s = f"  Language {idx:2d}: "
+        if proportion is not None:
+            s += f"Proportion = {proportion:.4%} | "
+        s += f"Strategy: {lang.strategy} | Lexicon Size: {lang.lexicon_size}"
+        if lang.strategy == 1 and hasattr(lang, 'strategy_params'):
+            sharpness = lang.strategy_params.get('sharpness', None)
+            if sharpness is not None:
+                s += f" | Sharpness: {sharpness:.2f}"
+        if fitness is not None:
+            s += f" | Fitness: {float(fitness):.4f}"
+        if accuracy is not None:
+            s += f" | Accuracy: {accuracy:.4f}"
+        if complexity is not None:
+            s += f" | Complexity: {complexity:.4f}"
+        return s
 
     def _step(self, generation):
         """
@@ -157,11 +159,6 @@ class LanguageEvolutionSimulation:
         if min_fitness < 0:
             fitness_scores -= (min_fitness - config.SHIFT_VALUE)  # Shift to be positive using config value
 
-        # Print fitness values for the first 10 generations
-        if generation < 10:
-            print(f"\nGeneration {generation + 1} fitness values:")
-            for i, fitness in enumerate(fitness_scores):
-                print(f"  Language {i:2d}: Fitness = {float(fitness):.4f}")
 
         # 2. Calculate the average population fitness (phi)
         avg_fitness_phi = np.sum(self.proportions * fitness_scores)
@@ -181,23 +178,38 @@ class LanguageEvolutionSimulation:
         """Prints a summary of the current state of the simulation."""
         dominant_lang_idx = np.argmax(self.proportions)
         dominant_lang_prop = self.proportions[dominant_lang_idx]
-        dominant_lang_lexicon_size = self.population[dominant_lang_idx].lexicon_size
+        dominant_lang = self.population[dominant_lang_idx]
         print(
             f"Generation: {generation + 1:5d} | "
             f"Avg Fitness: {avg_fitness:10.4f} | "
             f"Dominant Language: #{dominant_lang_idx:2d} ({dominant_lang_prop:.2%}) | "
-            f"Lexicon Size: {dominant_lang_lexicon_size}"
+            f"Strategy: {dominant_lang.strategy} | "
+            f"Lexicon Size: {dominant_lang.lexicon_size}"
+            + (f" | Sharpness: {dominant_lang.strategy_params.get('sharpness', None):.2f}" if dominant_lang.strategy == 1 and hasattr(dominant_lang, 'strategy_params') and 'sharpness' in dominant_lang.strategy_params else "")
         )
 
     def _report_final_results(self):
         """Prints the final state of the population after the simulation."""
         dominant_lang_idx = np.argmax(self.proportions)
+        lowest_lang_idx = np.argmin(self.proportions)
         print("\nFinal Population Proportions:")
         for i, prop in enumerate(self.proportions):
-            print(f"  Language {i:2d}: {prop:.4%} (Lexicon Size: {self.population[i].lexicon_size})")
+            print(self._get_language_report(self.population[i], i, proportion=prop))
 
-        print(f"\nThe dominant language is Language #{dominant_lang_idx} (Lexicon Size: {self.population[dominant_lang_idx].lexicon_size}).")
-        # Here, you could add code to analyze the winning language's structure.
+        dominant_lang = self.population[dominant_lang_idx]
+        lowest_lang = self.population[lowest_lang_idx]
+        # Calculate fitness, accuracy, complexity for both
+        dom_fit = utils.calculate_fitness(dominant_lang.encoder, self.env.cognitive_source, self.env.meaning_space, self.env.sigma, config.BETA)
+        dom_acc, _ = utils.calculate_accuracy(dominant_lang.encoder, self.env.cognitive_source, self.env.meaning_space, self.env.sigma)
+        dom_comp = utils.calculate_complexity(dominant_lang.encoder, self.env.cognitive_source)
+        low_fit = utils.calculate_fitness(lowest_lang.encoder, self.env.cognitive_source, self.env.meaning_space, self.env.sigma, config.BETA)
+        low_acc, _ = utils.calculate_accuracy(lowest_lang.encoder, self.env.cognitive_source, self.env.meaning_space, self.env.sigma)
+        low_comp = utils.calculate_complexity(lowest_lang.encoder, self.env.cognitive_source)
+
+        print(f"\nDominant Language: #{dominant_lang_idx}")
+        print(self._get_language_report(dominant_lang, dominant_lang_idx, fitness=dom_fit, accuracy=dom_acc, complexity=dom_comp, proportion=self.proportions[dominant_lang_idx]))
+        print(f"\nLowest Proportion Language: #{lowest_lang_idx}")
+        print(self._get_language_report(lowest_lang, lowest_lang_idx, fitness=low_fit, accuracy=low_acc, complexity=low_comp, proportion=self.proportions[lowest_lang_idx]))
 
 
 if __name__ == "__main__":
