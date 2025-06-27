@@ -347,7 +347,6 @@ def human_vs_kmean_vs_random(env):
 
     print("✅ Saved plots under output/")
 
-
 def _plot_parameter_sweep(x, metrics_dict, xlabel, title, filename, ylabel = 'value'):
     """
     Plot multiple metrics (e.g., fitness, accuracy, complexity) vs. a parameter (x).
@@ -366,37 +365,293 @@ def _plot_parameter_sweep(x, metrics_dict, xlabel, title, filename, ylabel = 'va
     print(f'Plot saved: {filename}')
 
 
-if __name__ == "__main__":
-    # uniform:
-    test_compare_kmeans_vs_random_by_lexicon_size(Environment.uniform(config.CIELAB_DATA_PATH, config.SIGMA),"uniform")
-    test_compare_three_english_variants(Environment.uniform(config.CIELAB_DATA_PATH, config.SIGMA))
-    human_vs_kmean_vs_random(Environment.uniform(config.CIELAB_DATA_PATH, config.SIGMA))
+def load_human_variants(csv_path):
+    """Load and build three human-judgment distributions from English.csv."""
+    df = pd.read_csv(csv_path)
+    perc_cols = df.columns[4:]
+    perc = [float(re.search(r"(\d+)%", c).group(1)) / 100 for c in perc_cols]
 
-    # forest:
-    test_compare_kmeans_vs_random_by_lexicon_size(Environment.forest(config.CIELAB_DATA_PATH, config.SIGMA),"forest")
-    test_compare_three_english_variants(Environment.forest(config.CIELAB_DATA_PATH, config.SIGMA))
-    human_vs_kmean_vs_random(Environment.forest(config.CIELAB_DATA_PATH, config.SIGMA))
+    unique_terms = sorted({t for c in perc_cols for t in df[c].unique()})
+    term_idx = {t: i for i, t in enumerate(unique_terms)}
+    M = len(df)
 
-    # beach:
-    test_compare_kmeans_vs_random_by_lexicon_size(Environment.beach(config.CIELAB_DATA_PATH, config.SIGMA),"beach")
-    test_compare_three_english_variants(Environment.beach(config.CIELAB_DATA_PATH, config.SIGMA))
-    human_vs_kmean_vs_random(Environment.beach(config.CIELAB_DATA_PATH, config.SIGMA))
+    # full distribution (dist1)
+    dist1 = np.zeros((M, len(unique_terms)))
+    for i, row in df.iterrows():
+        for col, p in zip(perc_cols, perc):
+            dist1[i, term_idx[row[col]]] += p
 
-    # urban:
-    test_compare_kmeans_vs_random_by_lexicon_size(Environment.urban(config.CIELAB_DATA_PATH, config.SIGMA),"urban")
-    test_compare_three_english_variants(Environment.urban(config.CIELAB_DATA_PATH, config.SIGMA))
-    human_vs_kmean_vs_random(Environment.urban(config.CIELAB_DATA_PATH, config.SIGMA))
+    # collapse to base colors (dist2)
+    bases = [t.split(' ', 1)[-1] if ' ' in t else t for t in unique_terms]
+    base_set = sorted(set(bases))
+    dist2 = np.zeros((M, len(base_set)))
+    for idx, term in enumerate(unique_terms):
+        base = term.split(' ', 1)[-1] if ' ' in term else term
+        dist2[:, base_set.index(base)] += dist1[:, idx]
 
-    # sunset:
-    test_compare_kmeans_vs_random_by_lexicon_size(Environment.sunset(config.CIELAB_DATA_PATH, config.SIGMA),"sunset")
-    test_compare_three_english_variants(Environment.sunset(config.CIELAB_DATA_PATH, config.SIGMA))
-    human_vs_kmean_vs_random(Environment.sunset(config.CIELAB_DATA_PATH, config.SIGMA))
+    # shade-only collapse (dist3)
+    dist3 = np.zeros((M, 2))  # col0=dark, col1=light
+    for idx, term in enumerate(unique_terms):
+        if term == 'white' or term.startswith('light '):
+            dist3[:, 1] += dist1[:, idx]
+        else:
+            dist3[:, 0] += dist1[:, idx]
 
-    # compare all the envs together:
-    plot_kmeans_fitness_all_envs([
-        ('uniform', Environment.uniform(config.CIELAB_DATA_PATH, config.SIGMA)),
-        ('beach', Environment.beach(config.CIELAB_DATA_PATH, config.SIGMA)),
-        ('forest', Environment.forest(config.CIELAB_DATA_PATH, config.SIGMA)),
-        ('sunset', Environment.sunset(config.CIELAB_DATA_PATH, config.SIGMA)),
-        ('urban', Environment.urban(config.CIELAB_DATA_PATH, config.SIGMA)),
-    ])
+    return ['Human full', 'Human no shades', 'Human only shades'], [dist1, dist2, dist3]
+
+
+def plot_human_fitness(env, human_dists, out_path='output/human_fitness_comparison.png'):
+    """Bar plot of fitness for the three human-judgment variants."""
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    dist1, dist2, dist3 = human_dists
+    labels = ['Human full', 'Human no shades', 'Human only shades']
+    dists = [dist1, dist2, dist3]
+
+    cog = env.cognitive_source
+    ms = env.meaning_space
+    sigma = env.sigma
+    beta = config.BETA
+
+    fitnesses = []
+    for dist in dists:
+        f = utils.calculate_fitness(dist, cog, ms, sigma, beta)
+        fitnesses.append(f)
+
+    x = np.arange(len(labels))
+    plt.figure(figsize=(6,4))
+    plt.bar(x, fitnesses, width=0.6)
+    plt.xticks(x, labels, rotation=20, ha='right')
+    plt.ylabel('Fitness')
+    plt.title('Fitness Comparison: Human Variants')
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=300)
+    plt.close()
+    print(f"Saved human fitness comparison to {out_path}")
+
+
+def plot_kmeans_random_fitness(env, ks=[2,10,18,50,100,150], out_path='output/kmeans_random_fitness.png'):
+    """Line plot of fitness vs. lexicon size for KMeans and Random strategies."""
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    cog = env.cognitive_source
+    ms = env.meaning_space
+    sigma = env.sigma
+    beta = config.BETA
+
+    fitness_kmeans = []
+    fitness_random = []
+    for k in ks:
+        enc_k = encoder_strategies.get_encoder_by_strategy(
+            strategy=1,
+            num_meanings=env.num_meanings,
+            lexicon_size=k,
+            meaning_space=ms,
+            sharpness=config.VARYING_KMEANS_SHARPNESS
+        )
+        fitness_kmeans.append(utils.calculate_fitness(enc_k, cog, ms, sigma, beta))
+
+        enc_r = encoder_strategies.get_encoder_by_strategy(
+            strategy=0,
+            num_meanings=env.num_meanings,
+            lexicon_size=k
+        )
+        fitness_random.append(utils.calculate_fitness(enc_r, cog, ms, sigma, beta))
+
+    plt.figure(figsize=(7,5))
+    plt.plot(ks, fitness_kmeans, marker='o', label='KMeans')
+    plt.plot(ks, fitness_random, marker='s', label='Random')
+    plt.xlabel('Lexicon Size (k)')
+    plt.ylabel('Fitness')
+    plt.title('Fitness vs. Lexicon Size (KMeans vs Random)')
+    plt.legend()
+    plt.grid(linestyle='--', alpha=0.5)
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=300)
+    plt.close()
+    print(f"Saved KMeans vs Random fitness plot to {out_path}")
+
+
+def run_replicator(env, variants, generations=None):
+    """
+    Run discrete-time replicator dynamic over given variants.
+    Returns labels list and history array X of shape (len(variants), generations+1).
+    """
+    if generations is None:
+        generations = config.NUM_GENERATIONS
+
+    beta = config.BETA
+    cog = env.cognitive_source
+    ms = env.meaning_space
+    sigma = env.sigma
+    labels, encs = zip(*variants)
+    M = len(encs)
+
+    x = np.full(M, 1.0 / M)
+    X = np.zeros((M, generations + 1))
+    X[:, 0] = x
+
+    for t in range(generations):
+        f = np.zeros(M)
+        for i, enc in enumerate(encs):
+            f[i] = utils.calculate_fitness(enc, cog, ms, sigma, beta)
+        phi = np.dot(x, f)
+        if phi > 0:
+            x = x * f / phi
+            x /= x.sum()
+        X[:, t + 1] = x
+
+    return list(labels), X
+
+
+def plot_population_share(labels, X, indices, out_path, title):
+    """Plot population shares for selected variant indices over time with thinner lines."""
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    T = X.shape[1]
+
+    plt.figure(figsize=(8, 5))
+    for idx in indices:
+        plt.plot(
+            range(T),
+            X[idx],
+            marker='o',
+            markersize=4,
+            linewidth=1,
+            label=labels[idx]
+        )
+    plt.xlabel('Generation')
+    plt.ylabel('Population Share')
+    plt.title(title)
+    plt.legend(loc='upper right', fontsize='small')
+    plt.grid(True, linestyle='--', alpha=0.5)
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=300)
+    plt.close()
+    print(f"Saved plot: {out_path}")
+
+
+def plot_population_dynamics(labels, X, out_path="output/population_dynamics.png"):
+    """Plot each variant’s share over time."""
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    T = X.shape[1]
+
+    plt.figure(figsize=(10, 6))
+    for i, label in enumerate(labels):
+        plt.plot(range(T), X[i], lw=1, label=label)
+    plt.xlabel("Generation")
+    plt.ylabel("Population Share")
+    plt.title("Evolution of Language Variants over Generations")
+    plt.legend(ncol=2, fontsize="small", loc="upper right")
+    plt.tight_layout()
+    plt.savefig(out_path, dpi=300)
+    plt.close()
+    print(f"Saved population dynamics to {out_path}")
+
+    def run_replicator(env, variants, generations=None, mu=0.01):
+        """
+        Discrete‐time replicator‐mutator dynamic over given variants.
+        Adds a small mutation rate mu so that no strategy ever goes completely extinct.
+
+        Args:
+            env: An Environment instance.
+            variants: List of (label, encoder_or_dist) pairs.
+            generations: Number of generations to simulate (defaults to config.NUM_GENERATIONS).
+            mu: Mutation rate per generation (default 1%).
+
+        Returns:
+            labels: List of variant names.
+            X:      np.ndarray of shape (len(variants), generations+1) recording population shares.
+        """
+        import numpy as np
+        import utils, config
+
+        if generations is None:
+            generations = config.NUM_GENERATIONS
+
+        beta = config.BETA
+        cog = env.cognitive_source
+        ms = env.meaning_space
+        sigma = env.sigma
+
+        labels, encs = zip(*variants)
+        M = len(encs)
+
+        # initialize uniform shares
+        x = np.full(M, 1.0 / M)
+        X = np.zeros((M, generations + 1))
+        X[:, 0] = x
+
+        for t in range(generations):
+            # compute fitness vector
+            f = np.array([utils.calculate_fitness(enc, cog, ms, sigma, beta)
+                          for enc in encs])
+
+            phi = np.dot(x, f)
+            if phi > 0:
+                # replicator update
+                x = x * f / phi
+                # add small uniform mutation inflow
+                x = (1 - mu) * x + mu * (1.0 / M)
+                # renormalize
+                x /= x.sum()
+
+            X[:, t + 1] = x
+
+        return list(labels), X
+
+    def plot_population_share(labels, X, indices, out_path, title):
+        """Plot population shares for selected variant indices over time."""
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        T = X.shape[1]
+
+        plt.figure(figsize=(8, 5))
+        for idx in indices:
+            plt.plot(
+                range(T), X[idx],
+                marker='o', markersize=2,
+                linewidth=1, label=labels[idx]
+            )
+        plt.xlabel('Generation')
+        plt.ylabel('Population Share')
+        plt.title(title)
+        plt.legend(loc='upper right', fontsize='small')
+        plt.grid(True, linestyle='--', alpha=0.5)
+        plt.tight_layout()
+        plt.savefig(out_path, dpi=300)
+        plt.close()
+        print(f"Saved plot: {out_path}")
+
+    def compare_kmeans_random(env, ks_kmeans=[40, 45, 50, 55, 60, 65], ks_random=[],
+                              out_path='output/kmeans_random_dynamics.png', generations=None):
+        """
+        Compare KMeans vs Random variants over time for specified k-values.
+        Generates a population dynamics plot for these encoder strategies.
+        """
+        variants = []
+        for k in ks_kmeans:
+            variants.append((
+                f'KMeans k={k}',
+                encoder_strategies.get_encoder_by_strategy(
+                    strategy=1,
+                    num_meanings=env.num_meanings,
+                    lexicon_size=k,
+                    meaning_space=env.meaning_space,
+                    sharpness=config.VARYING_KMEANS_SHARPNESS
+                )
+            ))
+        for k in ks_random:
+            variants.append((
+                f'Random k={k}',
+                encoder_strategies.get_encoder_by_strategy(
+                    strategy=0,
+                    num_meanings=env.num_meanings,
+                    lexicon_size=k
+                )
+            ))
+        labels, X = run_replicator(env, variants, generations)
+        indices = list(range(len(variants)))
+        plot_population_share(
+            labels, X,
+            indices=indices,
+            out_path=out_path,
+            title='Population Dynamics: KMeans vs Random'
+        )
+

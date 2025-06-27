@@ -24,7 +24,7 @@ BETA = 1.09
 
 # --- Simulation Parameters ---
 # The number of generations to run the simulation for.
-NUM_GENERATIONS = 1000
+NUM_GENERATIONS = 700
 
 # The number of competing languages in the population.
 POPULATION_SIZE = 10
