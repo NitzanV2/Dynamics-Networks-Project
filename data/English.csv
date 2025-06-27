@@ -1,0 +1,330 @@
+chip_id,L*,a*,b*,0%,95%,5%
+A0,96,-0.06,0.06,white,white,light orange
+B0,91.08,-0.05,0.06,white,light gray,light orange
+B1,91.08,5.53,2.22,white,light brown,light orange
+B2,91.08,5.51,3.28,white,light brown,light orange
+B3,91.08,5.54,4.46,white,light brown,light yellow
+B4,91.08,5.43,5.64,white,light brown,light yellow
+B5,91.08,5.21,7.67,white,light brown,light green
+B6,91.08,4.3,10.08,white,light brown,light green
+B7,91.08,3.14,12.37,white,light orange,light green
+B8,91.08,1.28,14.41,white,light orange,light green
+B9,91.08,-0.46,29.79,white,light orange,light blue
+B10,91.08,-5.25,45.24,white,light orange,light gray
+B11,91.08,-9.03,45.94,white,light yellow,light blue
+B12,91.08,-12.17,45.9,white,light yellow,light blue
+B13,91.08,-16.65,44.66,white,light yellow,light purple
+B14,91.08,-14.67,29.61,white,light yellow,light purple
+B15,91.08,-10.76,13.38,white,light green,light purple
+B16,91.08,-12.29,10.56,white,light green,light purple
+B17,91.08,-13.13,7.63,white,light green,light pink
+B18,91.08,-13.24,5.48,white,light green,light pink
+B19,91.08,-13.22,3.82,white,light green,light pink
+B20,91.08,-12.96,2.42,white,light green,light pink
+B21,91.08,-12.69,1.23,white,light blue,light pink
+B22,91.08,-11.94,-0.27,white,light blue,light pink
+B23,91.08,-10.86,-2.13,white,light blue,light pink
+B24,91.08,-9.69,-3.22,white,light blue,light pink
+B25,91.08,-7.96,-4.41,white,light blue,light pink
+B26,91.08,-6.32,-5.08,white,light blue,light pink
+B27,91.08,-4.65,-5.34,white,light purple,light pink
+B28,91.08,-3.48,-5.55,white,light purple,light pink
+B29,91.08,-1.49,-5.61,white,light purple,light pink
+B30,91.08,-0.37,-5.58,white,light purple,light pink
+B31,91.08,1.12,-5.38,white,light purple,light pink
+B32,91.08,2.19,-4.93,white,light purple,light pink
+B33,91.08,2.95,-4.85,white,light pink,light pink
+B34,91.08,3.36,-4.24,white,light pink,light pink
+B35,91.08,4.31,-2.82,white,light pink,light pink
+B36,91.08,4.7,-2,white,light pink,light pink
+B37,91.08,5.04,-1.14,white,light pink,light pink
+B38,91.08,5.27,-0.1,white,light pink,light pink
+B39,91.08,5.41,0.74,white,light pink,light pink
+B40,91.08,5.44,1.5,white,light pink,light pink
+C0,81.35,-0.05,0.06,light gray,light gray,light orange
+C1,81.35,23.67,9.47,light gray,light brown,light orange
+C2,81.35,23.18,13.11,light gray,light brown,light orange
+C3,81.35,22.67,17.48,light gray,light brown,light yellow
+C4,81.35,21.06,22.4,light gray,light brown,light yellow
+C5,81.35,18.52,26.72,light gray,light brown,light green
+C6,81.35,14.87,30.96,light gray,light brown,light green
+C7,81.35,14.98,47.04,light gray,light orange,light green
+C8,81.35,15.1,90.21,light orange,light orange,light green
+C9,81.35,7.28,109.12,light yellow,light orange,light blue
+C10,81.35,-3.69,100.18,light gray,light orange,light gray
+C11,81.35,-10.94,87.9,light gray,light yellow,light blue
+C12,81.35,-17.25,87.99,light blue,light yellow,light blue
+C13,81.35,-26.04,85.63,light blue,light yellow,light purple
+C14,81.35,-30.49,65.57,light blue,light yellow,light purple
+C15,81.35,-40.58,54.46,light blue,light green,light purple
+C16,81.35,-38.45,34.02,light blue,light green,light purple
+C17,81.35,-42.41,23.78,light blue,light green,light pink
+C18,81.35,-33.8,12.41,light green,light green,light pink
+C19,81.35,-33.63,8.67,light green,light green,light pink
+C20,81.35,-33.04,4.96,light green,light green,light pink
+C21,81.35,-32.18,1.81,light green,light blue,light pink
+C22,81.35,-21.19,-1.35,light green,light blue,light pink
+C23,81.35,-19.64,-4.3,light blue,light blue,light pink
+C24,81.35,-18.27,-7.01,light gray,light blue,light pink
+C25,81.35,-16.44,-9.33,light gray,light blue,light pink
+C26,81.35,-13.22,-11.59,light gray,light blue,light pink
+C27,81.35,-10.44,-12.79,light gray,light purple,light pink
+C28,81.35,-6.82,-13.92,light gray,light purple,light pink
+C29,81.35,-5.05,-23.28,light gray,light purple,light pink
+C30,81.35,-0.24,-24.03,light gray,light purple,light pink
+C31,81.35,3.22,-14.27,light gray,light purple,light pink
+C32,81.35,5.82,-13.42,light gray,light purple,light pink
+C33,81.35,8.19,-12.62,light gray,light pink,light pink
+C34,81.35,9.68,-11.26,light gray,light pink,light pink
+C35,81.35,18.74,-12.74,light gray,light pink,light pink
+C36,81.35,21.03,-9.69,light pink,light pink,light pink
+C37,81.35,22.62,-5.51,light pink,light pink,light pink
+C38,81.35,23.53,-0.96,light gray,light pink,light pink
+C39,81.35,23.82,2.52,light gray,light pink,light pink
+C40,81.35,23.74,6.18,light gray,light pink,light pink
+D0,71.6,-0.04,0.05,light gray,light gray,light orange
+D1,71.6,32.18,12.57,light gray,light brown,light orange
+D2,71.6,31.7,17.23,light gray,light brown,light orange
+D3,71.6,38.22,29.22,light gray,light brown,light yellow
+D4,71.6,34.96,37.54,light orange,light brown,light yellow
+D5,71.6,30.67,44.56,light orange,light brown,light green
+D6,71.6,32.89,77.02,light orange,light brown,light green
+D7,71.6,24.12,84.39,light orange,light orange,light green
+D8,71.6,15.62,90.72,light orange,light orange,light green
+D9,71.6,6.22,81.95,light yellow,light orange,light blue
+D10,71.6,-2.3,85.64,light gray,light orange,light gray
+D11,71.6,-9.51,87.14,light gray,light yellow,light blue
+D12,71.6,-15.98,87.62,light blue,light yellow,light blue
+D13,71.6,-24.87,85.15,light blue,light yellow,light purple
+D14,71.6,-34.49,79.15,light blue,light yellow,light purple
+D15,71.6,-40.28,53.23,light blue,light green,light purple
+D16,71.6,-46.7,41.31,light blue,light green,light purple
+D17,71.6,-51.55,27.69,light blue,light green,light pink
+D18,71.6,-41.95,14.43,light green,light green,light pink
+D19,71.6,-41.85,9.77,light green,light green,light pink
+D20,71.6,-41.54,5.41,light green,light green,light pink
+D21,71.6,-40.91,1.15,light green,light blue,light pink
+D22,71.6,-39.21,-4.56,light green,light blue,light pink
+D23,71.6,-27.52,-7.11,light green,light blue,light pink
+D24,71.6,-25.13,-11.03,light green,light blue,light pink
+D25,71.6,-22.32,-14.67,light green,light blue,light pink
+D26,71.6,-18.37,-18.07,light gray,light blue,light pink
+D27,71.6,-14.22,-19.9,light gray,light purple,light pink
+D28,71.6,-12.05,-29.46,light gray,light purple,light pink
+D29,71.6,-5.09,-30.75,light gray,light purple,light pink
+D30,71.6,0.85,-31.32,light gray,light purple,light pink
+D31,71.6,6.06,-22.71,light gray,light purple,light pink
+D32,71.6,10.25,-21.6,light gray,light purple,light pink
+D33,71.6,13.67,-19.66,light gray,light pink,light pink
+D34,71.6,16.13,-17.52,light gray,light pink,light pink
+D35,71.6,26.62,-18.32,light pink,light pink,light pink
+D36,71.6,29.26,-13.95,light pink,light pink,light pink
+D37,71.6,38.97,-10.98,light pink,light pink,light pink
+D38,71.6,40.04,-2.7,light purple,light pink,light pink
+D39,71.6,32.47,2.76,light purple,light pink,light pink
+D40,71.6,32.41,7.97,light gray,light pink,light pink
+E0,61.7,-0.04,0.04,light gray,light gray,light orange
+E1,61.7,49.42,18.23,light gray,light brown,light orange
+E2,61.7,48.53,25.92,light gray,light brown,light orange
+E3,61.7,46.38,35.47,light orange,light brown,light yellow
+E4,61.7,49.15,56.82,light orange,light brown,light yellow
+E5,61.7,44.69,79.79,light orange,light brown,light green
+E6,61.7,29.38,64.4,light orange,light brown,light green
+E7,61.7,22.09,71.31,light orange,light orange,light green
+E8,61.7,14.45,76.93,light yellow,light orange,light green
+E9,61.7,5.87,68.59,light yellow,light orange,light blue
+E10,61.7,-1.4,71.61,light gray,light orange,light gray
+E11,61.7,-7.92,73.21,light gray,light yellow,light blue
+E12,61.7,-14.02,73.17,light gray,light yellow,light blue
+E13,61.7,-21.81,70.54,light blue,light yellow,light purple
+E14,61.7,-30.13,65.11,light blue,light yellow,light purple
+E15,61.7,-46.97,64.65,light blue,light green,light purple
+E16,61.7,-55.94,49.19,light blue,light green,light purple
+E17,61.7,-51.58,26.3,light blue,light green,light pink
+E18,61.7,-52.22,16.26,light green,light green,light pink
+E19,61.7,-52.09,10.63,light green,light green,light pink
+E20,61.7,-51.88,5.51,light green,light green,light pink
+E21,61.7,-41.11,0.19,light green,light blue,light pink
+E22,61.7,-39.17,-5.88,light green,light blue,light pink
+E23,61.7,-36.77,-10.9,light green,light blue,light pink
+E24,61.7,-33.16,-16.42,light green,light blue,light pink
+E25,61.7,-29.22,-21.27,light green,light blue,light pink
+E26,61.7,-22.98,-25.73,light green,light blue,light pink
+E27,61.7,-16.81,-28.31,light gray,light purple,light pink
+E28,61.7,-13.07,-37.55,light gray,light purple,light pink
+E29,61.7,-4.52,-39.18,light gray,light purple,light pink
+E30,61.7,2.64,-39.49,light gray,light purple,light pink
+E31,61.7,9.58,-30.64,light gray,light purple,light pink
+E32,61.7,15.28,-29.05,light gray,light purple,light pink
+E33,61.7,20.07,-26.92,light pink,light pink,light pink
+E34,61.7,23.29,-23.79,light pink,light pink,light pink
+E35,61.7,34.47,-24.03,light pink,light pink,light pink
+E36,61.7,37.1,-18.34,light pink,light pink,light pink
+E37,61.7,38.67,-11.63,light pink,light pink,light pink
+E38,61.7,40.07,-3.44,light purple,light pink,light pink
+E39,61.7,49.38,2.78,light purple,light pink,light pink
+E40,61.7,49.67,10.71,light gray,light pink,light pink
+F0,51.57,-0.03,0.04,light gray,dark gray,dark brown
+F1,51.57,59.36,19.67,light gray,dark brown,dark brown
+F2,51.57,58.01,30.52,light orange,dark brown,dark brown
+F3,51.57,55.76,42.05,light orange,dark brown,dark yellow
+F4,51.57,55.2,68.32,light orange,dark brown,dark yellow
+F5,51.57,40.53,69.04,light orange,dark brown,dark green
+F6,51.57,29.45,64.44,light orange,dark brown,dark green
+F7,51.57,19.79,58.75,light orange,dark orange,dark green
+F8,51.57,13.12,63.99,light yellow,dark orange,dark green
+F9,51.57,5.33,54.9,light yellow,dark orange,dark blue
+F10,51.57,-0.48,57.27,light gray,dark orange,dark gray
+F11,51.57,-6.4,58.71,light gray,dark yellow,dark blue
+F12,51.57,-11.71,58.46,light gray,dark yellow,dark blue
+F13,51.57,-18.37,55.88,light blue,dark yellow,dark purple
+F14,51.57,-25.02,50.55,light blue,dark yellow,dark purple
+F15,51.57,-40.14,52.84,light blue,dark green,dark purple
+F16,51.57,-56.86,49.22,light blue,dark green,dark purple
+F17,51.57,-63.28,28.95,light blue,dark green,dark pink
+F18,51.57,-52.87,15.46,light green,dark green,dark pink
+F19,51.57,-52.69,9.7,light green,dark green,dark pink
+F20,51.57,-51.99,4.46,light green,dark green,dark pink
+F21,51.57,-51.2,-1.36,light green,dark blue,dark pink
+F22,51.57,-38.59,-7,light green,dark blue,dark pink
+F23,51.57,-36.19,-11.99,light green,dark blue,dark pink
+F24,51.57,-32.36,-17.71,light green,dark blue,dark pink
+F25,51.57,-27.95,-22.24,light green,dark blue,dark pink
+F26,51.57,-21.72,-26.63,light green,dark blue,dark pink
+F27,51.57,-15.72,-29.08,light gray,dark purple,dark pink
+F28,51.57,-11.88,-38.56,light gray,dark purple,dark pink
+F29,51.57,-3.41,-48.08,light gray,dark purple,dark pink
+F30,51.57,5.02,-48.35,light gray,dark purple,dark pink
+F31,51.57,14.19,-39.14,light brown,dark purple,dark pink
+F32,51.57,22.05,-37.02,light pink,dark purple,dark pink
+F33,51.57,27.4,-33.72,light pink,dark pink,dark pink
+F34,51.57,31.24,-29.94,light pink,dark pink,dark pink
+F35,51.57,35.21,-24.66,light pink,dark pink,dark pink
+F36,51.57,46.17,-23.4,light pink,dark pink,dark pink
+F37,51.57,48.98,-15.95,light pink,dark pink,dark pink
+F38,51.57,51.2,-5.84,light pink,dark pink,dark pink
+F39,51.57,59.69,1.53,light brown,dark pink,dark pink
+F40,51.57,59.79,10.72,light gray,dark pink,dark pink
+G0,41.22,-0.03,0.03,light gray,dark gray,dark brown
+G1,41.22,61.4,17.92,light gray,dark brown,dark brown
+G2,41.22,59.5,30.17,light orange,dark brown,dark brown
+G3,41.22,56.6,40.99,light orange,dark brown,dark yellow
+G4,41.22,51.06,58.81,light orange,dark brown,dark yellow
+G5,41.22,32.37,46.62,light orange,dark brown,dark green
+G6,41.22,22.15,41.13,light orange,dark brown,dark green
+G7,41.22,17.04,45.95,light orange,dark orange,dark green
+G8,41.22,9.31,37.8,light gray,dark orange,dark green
+G9,41.22,4.42,40.43,light gray,dark orange,dark blue
+G10,41.22,-0.21,42.37,light gray,dark orange,dark gray
+G11,41.22,-4.87,43.26,light gray,dark yellow,dark blue
+G12,41.22,-9.31,43.05,light gray,dark yellow,dark blue
+G13,41.22,-14.57,40.52,light gray,dark yellow,dark purple
+G14,41.22,-19.48,36.56,light blue,dark yellow,dark purple
+G15,41.22,-33.18,41.15,light blue,dark green,dark purple
+G16,41.22,-38.39,31.53,light blue,dark green,dark purple
+G17,41.22,-53.57,23.28,light blue,dark green,dark pink
+G18,41.22,-54.08,14.27,light green,dark green,dark pink
+G19,41.22,-53.43,8.61,light green,dark green,dark pink
+G20,41.22,-52.68,3.36,light green,dark green,dark pink
+G21,41.22,-41.21,-2.07,light green,dark blue,dark pink
+G22,41.22,-39.09,-8.33,light green,dark blue,dark pink
+G23,41.22,-36.33,-13.61,light green,dark blue,dark pink
+G24,41.22,-24.01,-14.24,light green,dark blue,dark pink
+G25,41.22,-20.46,-17.64,light green,dark blue,dark pink
+G26,41.22,-21.08,-28.21,light green,dark blue,dark pink
+G27,41.22,-14.67,-30.69,light gray,dark purple,dark pink
+G28,41.22,-10.54,-39.65,light gray,dark purple,dark pink
+G29,41.22,-2.09,-40.81,light gray,dark purple,dark pink
+G30,41.22,7.17,-48.94,light gray,dark purple,dark pink
+G31,41.22,20.81,-48.05,light pink,dark purple,dark pink
+G32,41.22,24.29,-38.02,light pink,dark purple,dark pink
+G33,41.22,29.49,-34.06,light pink,dark pink,dark pink
+G34,41.22,33.08,-30.5,light pink,dark pink,dark pink
+G35,41.22,36.48,-25.75,light pink,dark pink,dark pink
+G36,41.22,46.93,-24.7,light pink,dark pink,dark pink
+G37,41.22,49.84,-17.34,light pink,dark pink,dark pink
+G38,41.22,51.84,-8.08,light pink,dark pink,dark pink
+G39,41.22,52.58,-0.05,light brown,dark pink,dark pink
+G40,41.22,61.57,8.63,light brown,dark pink,dark pink
+H0,30.77,-0.02,0.03,dark gray,dark gray,dark brown
+H1,30.77,47.34,12.58,dark gray,dark brown,dark brown
+H2,30.77,46.08,20.6,dark gray,dark brown,dark brown
+H3,30.77,52.68,34.06,dark orange,dark brown,dark yellow
+H4,30.77,40.89,36.03,dark orange,dark brown,dark yellow
+H5,30.77,28.16,36.05,dark orange,dark brown,dark green
+H6,30.77,18.18,30.27,dark orange,dark brown,dark green
+H7,30.77,13.89,33.8,dark gray,dark orange,dark green
+H8,30.77,9.51,37.16,dark gray,dark orange,dark green
+H9,30.77,3.1,25.71,dark gray,dark orange,dark blue
+H10,30.77,-0.15,26.58,dark gray,dark orange,dark gray
+H11,30.77,-3.32,26.87,dark gray,dark yellow,dark blue
+H12,30.77,-6.44,26.57,dark gray,dark yellow,dark blue
+H13,30.77,-10.05,24.97,dark gray,dark yellow,dark purple
+H14,30.77,-13.04,21.97,dark gray,dark yellow,dark purple
+H15,30.77,-23.96,27.29,dark blue,dark green,dark purple
+H16,30.77,-27.26,20.69,dark blue,dark green,dark purple
+H17,30.77,-39.23,16.6,dark green,dark green,dark pink
+H18,30.77,-39.62,10.61,dark green,dark green,dark pink
+H19,30.77,-49.93,6.94,dark green,dark green,dark pink
+H20,30.77,-39.18,2.14,dark green,dark green,dark pink
+H21,30.77,-29.07,-1.92,dark green,dark blue,dark pink
+H22,30.77,-27.32,-6.72,dark green,dark blue,dark pink
+H23,30.77,-25.67,-10.89,dark green,dark blue,dark pink
+H24,30.77,-22.84,-15.29,dark green,dark blue,dark pink
+H25,30.77,-19.73,-18.89,dark gray,dark blue,dark pink
+H26,30.77,-15.41,-22,dark gray,dark blue,dark pink
+H27,30.77,-10.88,-24.2,dark gray,dark purple,dark pink
+H28,30.77,-7.86,-33.8,dark gray,dark purple,dark pink
+H29,30.77,0.29,-43.03,dark gray,dark purple,dark pink
+H30,30.77,7.86,-43.39,dark gray,dark purple,dark pink
+H31,30.77,25.75,-49.63,dark pink,dark purple,dark pink
+H32,30.77,28.36,-39.75,dark pink,dark purple,dark pink
+H33,30.77,33.51,-35.69,dark pink,dark pink,dark pink
+H34,30.77,36.9,-32.14,dark pink,dark pink,dark pink
+H35,30.77,39.78,-27.99,dark pink,dark pink,dark pink
+H36,30.77,42.44,-23.6,dark pink,dark pink,dark pink
+H37,30.77,44.87,-16.65,dark pink,dark pink,dark pink
+H38,30.77,46.25,-9.51,dark pink,dark pink,dark pink
+H39,30.77,46.93,-2.51,dark brown,dark pink,dark pink
+H40,30.77,47.63,5.24,dark brown,dark pink,dark pink
+I0,20.54,-0.02,0.02,dark gray,black,dark brown
+I1,20.54,36.82,3.13,dark brown,dark brown,dark brown
+I2,20.54,36.64,9.24,dark brown,dark brown,dark brown
+I3,20.54,35.15,15.44,dark gray,dark brown,dark yellow
+I4,20.54,25.15,16.6,dark gray,dark brown,dark yellow
+I5,20.54,15.99,14.49,dark gray,dark brown,dark green
+I6,20.54,13.28,18.21,dark gray,dark brown,dark green
+I7,20.54,10.16,21.44,dark gray,dark orange,dark green
+I8,20.54,3.62,11.09,dark gray,dark orange,dark green
+I9,20.54,1.58,11.89,dark gray,dark orange,dark blue
+I10,20.54,-0.11,12.03,dark gray,dark orange,black
+I11,20.54,-1.74,11.57,dark gray,dark yellow,dark blue
+I12,20.54,-3.09,10.75,dark gray,dark yellow,dark blue
+I13,20.54,-4.47,9.36,dark gray,dark yellow,dark purple
+I14,20.54,-5.36,7.98,dark gray,dark yellow,dark purple
+I15,20.54,-14.85,15.25,dark gray,dark green,dark purple
+I16,20.54,-16.46,11.28,dark blue,dark green,dark purple
+I17,20.54,-17.35,7.46,dark blue,dark green,dark pink
+I18,20.54,-27.79,7.33,dark green,dark green,dark pink
+I19,20.54,-27.43,4.26,dark green,dark green,dark pink
+I20,20.54,-26.87,1.22,dark green,dark green,dark pink
+I21,20.54,-17.18,-1.47,dark blue,dark blue,dark pink
+I22,20.54,-16.13,-4.67,dark blue,dark blue,dark pink
+I23,20.54,-15.07,-7.11,dark gray,dark blue,dark pink
+I24,20.54,-13.39,-9.92,dark gray,dark blue,dark pink
+I25,20.54,-11.72,-12.03,dark gray,dark blue,dark pink
+I26,20.54,-9.52,-13.99,dark gray,dark blue,dark pink
+I27,20.54,-9.22,-24.04,dark gray,dark purple,dark pink
+I28,20.54,-5.25,-25.49,dark gray,dark purple,dark pink
+I29,20.54,0.11,-26.61,dark gray,dark purple,dark pink
+I30,20.54,7.63,-35.92,dark gray,dark purple,dark pink
+I31,20.54,23.81,-41.87,dark pink,dark purple,dark pink
+I32,20.54,23.12,-31.33,dark pink,dark purple,dark pink
+I33,20.54,26.82,-27.84,dark pink,dark pink,dark pink
+I34,20.54,29.26,-25.01,dark pink,dark pink,dark pink
+I35,20.54,22.74,-16.65,dark pink,dark pink,dark pink
+I36,20.54,24.14,-14.33,dark pink,dark pink,dark pink
+I37,20.54,34.44,-14.69,dark pink,dark pink,dark pink
+I38,20.54,35.44,-10.4,dark pink,dark pink,dark pink
+I39,20.54,35.97,-6.33,dark pink,dark pink,dark pink
+I40,20.54,36.42,-2.08,dark brown,dark pink,dark pink

@@ -1,6 +1,7 @@
 import numpy as np
 from sklearn.cluster import KMeans
 
+
 def random_encoder(num_meanings, lexicon_size, **kwargs):
     """
     Strategy 0: Completely random encoder. Each row is a random probability distribution over words.
@@ -9,6 +10,7 @@ def random_encoder(num_meanings, lexicon_size, **kwargs):
     row_sums = encoder.sum(axis=1, keepdims=True)
     encoder = encoder / row_sums
     return encoder
+
 
 def clustered_encoder(num_meanings, lexicon_size, meaning_space=None, sharpness=100.0, random_state=None, **kwargs):
     """
@@ -28,12 +30,14 @@ def clustered_encoder(num_meanings, lexicon_size, meaning_space=None, sharpness=
     encoder = exp_logits / exp_logits.sum(axis=1, keepdims=True)
     return encoder
 
+
 STRATEGY_FUNCTIONS = {
     0: random_encoder,
     1: clustered_encoder,
 }
 
 AVAILABLE_STRATEGIES = list(STRATEGY_FUNCTIONS.keys())
+
 
 def get_encoder_by_strategy(strategy, num_meanings, lexicon_size, **kwargs):
     if strategy in STRATEGY_FUNCTIONS:

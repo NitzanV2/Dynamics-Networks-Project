@@ -12,13 +12,9 @@ import numpy as np
 import config
 from environment import Environment
 import utils
-import random
-import encoder_strategies
-from encoder_strategies import AVAILABLE_STRATEGIES
 import simulation_initializations
-from language import Language
-
 INIT_FUNCTION_NUMBER = config.INIT_FUNCTION_NUMBER
+
 
 class LanguageEvolutionSimulation:
     """
@@ -30,7 +26,8 @@ class LanguageEvolutionSimulation:
         Initializes the simulation environment and the population of languages.
         """
         print("Initializing simulation...")
-        self.env = Environment(
+
+        self.env = Environment.uniform(
             cielab_data_path=config.CIELAB_DATA_PATH,
             sigma=config.SIGMA
         )
@@ -132,7 +129,6 @@ class LanguageEvolutionSimulation:
         if min_fitness < 0:
             fitness_scores -= (min_fitness - config.SHIFT_VALUE)  # Shift to be positive using config value
 
-
         # 2. Calculate the average population fitness (phi)
         avg_fitness_phi = np.sum(self.proportions * fitness_scores)
 
@@ -183,12 +179,3 @@ class LanguageEvolutionSimulation:
         print(self._get_language_report(dominant_lang, dominant_lang_idx, fitness=dom_fit, accuracy=dom_acc, complexity=dom_comp, proportion=self.proportions[dominant_lang_idx]))
         print(f"\nLowest Proportion Language: #{lowest_lang_idx}")
         print(self._get_language_report(lowest_lang, lowest_lang_idx, fitness=low_fit, accuracy=low_acc, complexity=low_comp, proportion=self.proportions[lowest_lang_idx]))
-
-
-if __name__ == "__main__":
-    # To run the simulation, execute this file from your terminal:
-    # python -m language_evolution.simulation
-
-    # Create an instance of the simulation and run it
-    sim = LanguageEvolutionSimulation()
-    sim.run()

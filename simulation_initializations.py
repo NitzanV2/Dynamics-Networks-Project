@@ -10,6 +10,7 @@ from language import Language
 # 2: varying_sharpness_kmeans_same_lexicon
 INITIALIZATION_FUNCTIONS = {}
 
+
 def all_random_parameters(num_languages, num_meanings, min_lexicon_size, max_lexicon_size, env):
     """
     Default: random strategy, random lexicon size, random sharpness for clustered.
@@ -24,7 +25,10 @@ def all_random_parameters(num_languages, num_meanings, min_lexicon_size, max_lex
             strategy_params['sharpness'] = random.uniform(*config.CLUSTERED_SHARPNESS_RANGE)
         population.append(Language(num_meanings, lexicon_size, strategy, strategy_params))
     return population
+
+
 INITIALIZATION_FUNCTIONS[0] = all_random_parameters
+
 
 def varying_lexicon_kmeans(num_languages, num_meanings, min_lexicon_size, max_lexicon_size, env, sharpness=100.0):
     """
@@ -37,7 +41,10 @@ def varying_lexicon_kmeans(num_languages, num_meanings, min_lexicon_size, max_le
         strategy_params = {'meaning_space': env.meaning_space, 'sharpness': sharpness}
         population.append(Language(num_meanings, lexicon_size, strategy, strategy_params))
     return population
+
+
 INITIALIZATION_FUNCTIONS[1] = varying_lexicon_kmeans
+
 
 def varying_sharpness_kmeans_same_lexicon(num_languages, num_meanings, min_lexicon_size, max_lexicon_size, env, sharpness_min=10.0, sharpness_max=200.0):
     """
@@ -52,7 +59,10 @@ def varying_sharpness_kmeans_same_lexicon(num_languages, num_meanings, min_lexic
         strategy_params = {'meaning_space': env.meaning_space, 'sharpness': float(sharpness)}
         population.append(Language(num_meanings, lexicon_size, strategy, strategy_params))
     return population
+
+
 INITIALIZATION_FUNCTIONS[2] = varying_sharpness_kmeans_same_lexicon
+
 
 def get_initialization_function_by_number(init_number):
     if init_number not in INITIALIZATION_FUNCTIONS:
